@@ -1,0 +1,7 @@
+{
+  "uuid": "qylyn-input@mushroom-desktop",
+  "name": "Mushroom Desktop — Ask Qylyn",
+  "description": "App-only Qylyn question input between Mushroom Desktop's weather tile and application dock.",
+  "shell-version": ["46", "49", "50"],
+  "version": 1
+}

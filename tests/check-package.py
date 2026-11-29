@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,subprocess,tempfile
 root=Path(__file__).resolve().parents[1]
-expected={'workspaces-to-dock-codex@local','right-half-panel@local'}
+expected={'workspaces-to-dock-codex@local','right-half-panel@local','qylyn-input@mushroom-desktop'}
 assert {p.name for p in (root/'extensions').iterdir()}==expected
 for directory in (root/'extensions').iterdir():
  data=json.loads((directory/'metadata.json').read_text())

@@ -1,6 +1,6 @@
 # Mushroom Desktop
 
-Mushroom Desktop is the sixth Mushroom project: a custom GNOME workspace sidebar, system monitor, window-layout controls and bottom status panel. Its initial application version is **0.1.0-alpha.1**.
+Mushroom Desktop is the sixth Mushroom project: a custom GNOME workspace sidebar, system monitor, window-layout controls and bottom status panel. Its current application version is **0.1.0-alpha.2**.
 
 Supported targets are Ubuntu **24.04 LTS (GNOME 46)**, Ubuntu **26.04 LTS (GNOME 50)**, and Gentoo with GNOME **46, 49 or 50**. Older Ubuntu releases, other desktops and Docker distribution are out of scope. Containers under `tests/` are disposable compatibility-test environments only; no Docker image is published or scheduled.
 
@@ -12,6 +12,7 @@ Follow upstream GNOME releases and maintain a small extension layer, not a GNOME
 
 - `workspaces-to-dock-codex@local`: workspace previews, system/GPU monitoring, layout selector, window spacing and snapping helpers.
 - `right-half-panel@local`: the Bottom Left Status Panel, weather and optional streaming-status shortcuts. Its historical identifier is retained for continuity.
+- `qylyn-input@mushroom-desktop`: app-only Qylyn question bar in the remaining bottom-panel space.
 
 Ubuntu Dock or Dash to Dock supplies the application dock. Blur my Shell and other third-party extensions remain separately managed; their source is not bundled here.
 
@@ -23,9 +24,9 @@ Ubuntu packages are distributed through Mushroom APT as `mushroom-desktop`. Gent
 
 Package installation only places system files. It does not enable extensions, restart GNOME, write into home directories, import a dconf profile, or change current settings. Existing local extension copies take precedence over system packages and remain intact.
 
-Run `mushroom-desktop status` to inspect that situation. After a normal login makes newly installed extensions visible, `mushroom-desktop enable` explicitly enables the two components. It refuses to proceed if local copies would shadow them. `mushroom-desktop disable` explicitly disables those two components.
+Run `mushroom-desktop status` to inspect that situation. After a normal login makes newly installed extensions visible, `mushroom-desktop enable` explicitly enables the three components. It refuses to proceed if local copies would shadow them. `mushroom-desktop disable` explicitly disables those three components.
 
-To switch an existing local installation to the packaged version, first back up its extension directories and settings, then move the two local directories outside the GNOME extensions directory and log out/in normally. This migration is a deliberate user action; the package never performs it automatically. Retain the backup until the packaged version has been checked. The historical identifiers and existing theme, GPU and layout configuration paths are unchanged.
+To switch an existing local installation to the packaged version, first back up its extension directories and settings, then move the local extension directories outside the GNOME extensions directory and log out/in normally. This migration is a deliberate user action; the package never performs it automatically. Retain the backup until the packaged version has been checked. The historical identifiers and existing theme, GPU and layout configuration paths are unchanged.
 
 Optional configuration can be placed at `~/.config/mushroom-desktop/config.json`; see `docs/config.example.json`. No private status endpoint is configured by default. Existing `sleepymario/theme-profile`, `codex-gpu-monitor` and `codex-monitor-layout` preferences are still read. Package removal does not delete user configuration.
 
@@ -38,3 +39,21 @@ The two Ubuntu shell tests run inside isolated containers with their own system/
 ## Provenance and license
 
 The initial snapshot comes from the owner's working GNOME extensions in the Gentoo dotfiles repository. Original worktrees and installed copies were left unchanged. The workspace dock is inspired by the discontinued Workspaces to Dock extension and uses GNOME Shell APIs. Source is GPL-3.0-or-later; see `COPYING`. GNOME and separately installed extensions retain their own licenses.
+
+## Qylyn question bar
+
+The bottom panel fills the available gap between weather and the app dock with an
+“Ask Qylyn…” field. Enter or the send arrow opens the question in the Qylyn app;
+the Qylyn icon opens the app without sending anything. There is no browser mode.
+The field hides when the available gap is too narrow, and follows the dock height.
+
+Install/configure Qylyn Client **0.1.1 or newer** (`--question-stdin` support). The bar reuses
+that client’s configured private service and authentication. Questions are passed
+on stdin and a private local Unix socket, never via a shell command or clipboard.
+A failed launcher preserves the input. Each submission opens a fresh app window
+so an existing draft or active reply is not replaced. The dedicated bar process
+shares the same server archive, with a separate stable local WebKit profile to
+avoid contending with an already-open older client. It exits when its windows close.
+
+The component is optional: without a compatible client, clicking it explains
+what is missing without altering the desktop or Qylyn connection configuration.

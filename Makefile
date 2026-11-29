@@ -8,6 +8,6 @@ install:
 	  install -d "$$target"; install -m 0644 "$$extension"/* "$$target/"; \
 	done
 	install -m 0755 bin/mushroom-desktop $(DESTDIR)$(PREFIX)/bin/mushroom-desktop
-	install -m 0644 COPYING README.md VERSION docs/config.example.json $(DESTDIR)$(DOCDIR)/
+	install -m 0644 COPYING README.md VERSION CHANGELOG.md docs/config.example.json $(DESTDIR)$(DOCDIR)/
 check:
 	python3 tests/check-package.py
