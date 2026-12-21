@@ -7,7 +7,9 @@ assert {p.name for p in (root/'extensions').iterdir()}==expected
 for directory in (root/'extensions').iterdir():
  data=json.loads((directory/'metadata.json').read_text())
  assert data['uuid']==directory.name
- assert set(data['shell-version'])=={'46','49','50'}
+ versions={'46','49','50'}
+ if directory.name in {'right-half-panel@local','workspaces-to-dock-codex@local'}: versions.add('51')
+ assert set(data['shell-version'])==versions
  for p in directory.iterdir():
   assert '.before-' not in p.name
   if p.suffix=='.py':compile(p.read_text(),str(p),'exec')

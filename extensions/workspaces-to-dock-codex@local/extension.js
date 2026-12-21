@@ -1,8 +1,9 @@
-import {unmaximizeWindow, maximizeWindow, isMaximized} from './compat.js';
+import {verticalLayout, unmaximizeWindow, maximizeWindow, isMaximized} from './compat.js';
 import * as Config from 'resource:///org/gnome/shell/misc/config.js';
 import Clutter from 'gi://Clutter';
 import Meta from 'gi://Meta';
 import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
+import Graphene from 'gi://Graphene';
 import Cogl from 'gi://Cogl';
 import GObject from 'gi://GObject';
 import GLib from 'gi://GLib';
@@ -34,7 +35,7 @@ export function interfaceScaleForWidth(width) {
 }
 
 // Round the background without redirecting live window clones offscreen.
-const RoundedPreviewEffect = GObject.registerClass(
+const RoundedPreviewEffect = Shell.GLSLEffect && GObject.registerClass(
 class RoundedPreviewEffect extends Shell.GLSLEffect {
     vfunc_build_pipeline() {
         this.add_glsl_snippet(Cogl.SnippetHook.FRAGMENT, '', `
@@ -81,7 +82,7 @@ class WorkspaceDock {
         this._previews = [];
 
         this.actor = new St.BoxLayout({
-            vertical: true,
+            ...verticalLayout,
             style_class: `codex-workspaces-dock ${this._palette.cssClass}`,
             reactive: true,
             track_hover: true,
@@ -132,7 +133,7 @@ class WorkspaceDock {
         this._clock = new St.DrawingArea({width: clockSize, height: clockSize,
             x_align: Clutter.ActorAlign.CENTER});
         this._clock.connect('repaint', () => this._drawClock());
-        const dateContents = new St.BoxLayout({vertical: true});
+        const dateContents = new St.BoxLayout({...verticalLayout});
         dateContents.add_child(this._clock);
         dateContents.add_child(this._dateLabel);
         this._datePanel = new St.Bin({
@@ -373,7 +374,20 @@ class WorkspaceDock {
             scene.add_child(thumbnail);
             // Keep live window clones outside the offscreen corner effect.
             // DND renders the same clones directly; stationary previews must too.
-            backgroundGroup.add_effect(new RoundedPreviewEffect());
+            if (RoundedPreviewEffect) {
+                backgroundGroup.add_effect(new RoundedPreviewEffect());
+            } else {
+                // Shell 51 uses Mutter's native rounded background clipping.
+                const syncCorners = () => {
+                    const content = background.backgroundActor.content;
+                    const bounds = new Graphene.Rect();
+                    bounds.init(0, 0, monitor.width, monitor.height);
+                    content.set_rounded_clip_bounds(bounds);
+                    content.rounded_clip_radius = 12 * monitor.width / PREVIEW_WIDTH;
+                };
+                syncCorners();
+                background.connect('changed', syncCorners);
+            }
             button.set_child(scene);
             this._previews.push({thumbnail, background});
 

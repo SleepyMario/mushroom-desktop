@@ -1,3 +1,4 @@
+import {verticalLayout} from './compat.js';
 import {desktopConfig} from './config.js';
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
@@ -31,10 +32,10 @@ export class SystemInfo {
         this._charts = {};
         this._labels = {};
         this._gpuIcons = [];
-        const content = new St.BoxLayout({vertical: true, y_align: Clutter.ActorAlign.START,
+        const content = new St.BoxLayout({...verticalLayout, y_align: Clutter.ActorAlign.START,
             x_expand: true, style: 'spacing: 5px;'});
-        const headerContent = new St.BoxLayout({vertical: true, x_expand: true, style: 'spacing: 5px;'});
-        this.actor = new St.BoxLayout({vertical: true, width: WIDTH,
+        const headerContent = new St.BoxLayout({...verticalLayout, x_expand: true, style: 'spacing: 5px;'});
+        this.actor = new St.BoxLayout({...verticalLayout, width: WIDTH,
             style_class: palette.cssClass, style: 'spacing: 12px;'});
         this.actor.add_child(new St.Bin({width: WIDTH, style_class: 'codex-workspaces-dock', child: headerContent, x_align: Clutter.ActorAlign.FILL}));
         this.actor.add_child(new St.Bin({width: WIDTH, y_expand: true,

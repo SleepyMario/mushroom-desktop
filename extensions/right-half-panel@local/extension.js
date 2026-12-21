@@ -31,7 +31,6 @@ export default class BottomStatusPanel extends Extension {
         this._createDashSettings();
         this._syncDashScale();
         this._content = new St.BoxLayout({
-            vertical: false,
             x_expand: false,
             y_align: Clutter.ActorAlign.CENTER,
             style: 'spacing: 6px;',
