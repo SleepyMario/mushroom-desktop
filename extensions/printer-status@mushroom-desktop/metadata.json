@@ -1,0 +1,12 @@
+{
+  "uuid": "printer-status@mushroom-desktop",
+  "name": "Mushroom Printer Status",
+  "description": "Brother printer status in a separate sidebar block aligned with the system monitor and bottom controls.",
+  "shell-version": [
+    "46",
+    "49",
+    "50"
+  ],
+  "version": 1,
+  "url": "https://github.com/SleepyMario/mushroom-desktop"
+}

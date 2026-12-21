@@ -13,6 +13,7 @@ Follow upstream GNOME releases and maintain a small extension layer, not a GNOME
 - `workspaces-to-dock-codex@local`: workspace previews, system/GPU monitoring, layout selector, window spacing and snapping helpers.
 - `right-half-panel@local`: the Bottom Left Status Panel, weather and optional streaming-status shortcuts. Its historical identifier is retained for continuity.
 - `qylyn-input@mushroom-desktop`: app-only Qylyn question bar in the remaining bottom-panel space.
+- [Optional printer status](docs/PRINTER-STATUS.md) shows Brother printer status and four ink levels below the system monitor. Enable it separately to keep the three standard components unchanged.
 
 Ubuntu Dock or Dash to Dock supplies the application dock. Blur my Shell and other third-party extensions remain separately managed; their source is not bundled here.
 

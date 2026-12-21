@@ -5,5 +5,8 @@
     "kick": "https://kick.com/",
     "youtube": "https://www.youtube.com/"
   },
-  "nfsPath": "/var/nfs"
+  "nfsPath": "/var/nfs",
+  "printerStatus": {
+    "host": ""
+  }
 }
